@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EVA BOUTIQUE</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #ffe6f2; /* Rosita suave */
+    }
+
+    /* HEADER */
+    .header {
+      background: #ff4fa3; /* Rosita fuerte */
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      height: 110px;
+    }
+
+    .nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* CATÁLOGO */
+    .catalogo {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .producto {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .producto:hover {
+      transform: scale(1.03);
+    }
+
+    .producto-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #ffd6e8; /* Fondo si no hay imagen */
+    }
+
+    .producto-nombre {
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #ff4fa3;
+    }
+
+    .producto-cat {
+      font-size: 0.9em;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .producto-precio {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #ff4fa3;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      margin-top: 10px;
+      transition: 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background: #d93d88;
+    }
+
+    /* FORMULARIO */
+    .form-container {
+      background: white;
+      padding: 20px;
+      margin: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .form-container h2 {
+      margin-bottom: 15px;
+      color: #ff4fa3;
+    }
+
+    .input-label {
+      display: block;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .form-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #ff4fa3;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    .form-btn:hover {
+      background: #d93d88;
+    }
+
+    /* RESEÑAS */
+    .reseñas {
+      background: white;
+      margin: 30px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .reseña {
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+    }
+
+    .reseña:last-child {
+      border-bottom: none;
+    }
+
+    .reseña strong {
+      color: #ff4fa3;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #ff4fa3;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <img src="D:\Gemini_Generated_Image_9i6l3b9i6l3b9i6l.png" alt="Logo de la tienda" class="logo">
+    <nav class="nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#formulario">Formulario</a>
+      <a href="#reseñas">Reseñas</a>
+      <a href="#carrito" onclick="verCarrito()">🛒 Carrito</a>
+    </nav>
+  </header>
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo" class="catalogo">
+    <div class="producto">
+      <img src="D:\body.jpg" class="producto-img" alt="Blusa Casual">
+      <h3 class="producto-nombre">Blusa Casual</h3>
+      <p class="producto-cat">Mujer • Blusa</p>
+      <p class="producto-precio">$250 MXN</p>
+      <button class="btn" onclick="agregarCarrito('Blusa Casual', 250)">Agregar al carrito</button>
+      <a href="blusa.html" class="btn">Ver más</a>
+    </div>
+
+    <div class="producto">
+      <img src="D:\images.jpg" class="producto-img" alt="Pantalón Negro">
+      <h3 class="producto-nombre">Pantalón Negro</h3>
+      <p class="producto-cat">Mujer • Pantalón</p>
+      <p class="producto-precio">$320 MXN</p>
+      <button class="btn" onclick="agregarCarrito('Pantalón Negro', 320)">Agregar al carrito</button>
+      <a href="pantalon.html" class="btn">Ver más</a>
+    </div>
+
+    <div class="producto">
+      <img src="D:\TENIS.jpg" class="producto-img" alt="Tenis Blancos">
+      <h3 class="producto-nombre">Tenis Blancos</h3>
+      <p class="producto-cat">Unisex • Calzado</p>
+      <p class="producto-precio">$450 MXN</p>
+      <button class="btn" onclick="agregarCarrito('Tenis Blancos', 450)">Agregar al carrito</button>
+      <a href="tenis.html" class="btn">Ver más</a>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section id="formulario" class="form-container">
+    <h2>Formulario de contacto / información</h2>
+    <label class="input-label">Nombre completo:</label>
+    <input class="input-field" type="text" placeholder="Escribe tu nombre" required>
+    <label class="input-label">Correo electrónico:</label>
+    <input class="input-field" type="email" placeholder="ejemplo@gmail.com" required>
+    <label class="input-label">Mensaje o solicitud:</label>
+    <textarea class="input-field" rows="4" placeholder="Escribe tu duda, pedido o comentario"></textarea>
+    <button class="form-btn" onclick="enviarFormulario()">Enviar</button>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section id="reseñas" class="reseñas">
+    <h2 style="color:#ff4fa3;">💬 Opiniones de nuestras clientas</h2>
+    <div class="reseña">
+      <strong>Mariana G.</strong> <br>
+      “La blusa me encantó, la tela es fresca y llegó muy rápido.”
+    </div>
+    <div class="reseña">
+      <strong>Daniela R.</strong> <br>
+      “Los tenis son cómodos, aunque pedí una talla menos, aún así los amé.”
+    </div>
+    <div class="reseña">
+      <strong>Ana P.</strong> <br>
+      “Excelente atención, muy confiables y productos de buena calidad.”
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 EVA BOUTIQUE | Moda con estilo <br>
+    Contacto: evaboutique@support.com | Instagram: @eva_boutique
+  </footer>
+
+  <script>
+    let carrito = [];
+
+    function agregarCarrito(producto, precio) {
+      carrito.push({ producto, precio });
+      alert(producto + " fue agregado al carrito ✔");
+    }
+
+    function verCarrito() {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío ");
+      } else {
+        let lista = " Tu carrito:\n";
+        let total = 0;
+        carrito.forEach(item => {
+          lista += "• " + item.producto + " - $" + item.precio + " MXN\n";
+          total += item.precio;
+        });
+        lista += "\nTotal: $" + total + " MXN";
+        alert(lista);
+      }
+    }
+
+    function enviarFormulario() {
+      alert("Formulario enviado correctamente ✔ Nos contactaremos contigo.");
+    }
+  </script>
+</body>
+</html>
